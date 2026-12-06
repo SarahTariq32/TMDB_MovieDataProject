@@ -1,0 +1,511 @@
+{
+  "collection_date": "2026-12-06",
+  "years": [
+    {
+      "year": 2016,
+      "filters": {
+        "primary_release_date.gte": "2016-01-01",
+        "primary_release_date.lte": "2016-12-31",
+        "sort_by": "vote_count.desc",
+        "include_adult": "false",
+        "include_video": "false",
+        "language": "en-US"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 2,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 3,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 4,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 5,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        }
+      ],
+      "selected": 100,
+      "duplicate_ids_skipped": 0,
+      "unsuitable_details": 0
+    },
+    {
+      "year": 2017,
+      "filters": {
+        "primary_release_date.gte": "2017-01-01",
+        "primary_release_date.lte": "2017-12-31",
+        "sort_by": "vote_count.desc",
+        "include_adult": "false",
+        "include_video": "false",
+        "language": "en-US"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 2,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 3,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 4,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 5,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        }
+      ],
+      "selected": 100,
+      "duplicate_ids_skipped": 0,
+      "unsuitable_details": 0
+    },
+    {
+      "year": 2018,
+      "filters": {
+        "primary_release_date.gte": "2018-01-01",
+        "primary_release_date.lte": "2018-12-31",
+        "sort_by": "vote_count.desc",
+        "include_adult": "false",
+        "include_video": "false",
+        "language": "en-US"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 2,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 3,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 4,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 5,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        }
+      ],
+      "selected": 100,
+      "duplicate_ids_skipped": 0,
+      "unsuitable_details": 0
+    },
+    {
+      "year": 2019,
+      "filters": {
+        "primary_release_date.gte": "2019-01-01",
+        "primary_release_date.lte": "2019-12-31",
+        "sort_by": "vote_count.desc",
+        "include_adult": "false",
+        "include_video": "false",
+        "language": "en-US"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 2,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 3,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 4,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 5,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        }
+      ],
+      "selected": 100,
+      "duplicate_ids_skipped": 0,
+      "unsuitable_details": 0
+    },
+    {
+      "year": 2020,
+      "filters": {
+        "primary_release_date.gte": "2020-01-01",
+        "primary_release_date.lte": "2020-12-31",
+        "sort_by": "vote_count.desc",
+        "include_adult": "false",
+        "include_video": "false",
+        "language": "en-US"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 2,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 3,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 4,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 5,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        }
+      ],
+      "selected": 100,
+      "duplicate_ids_skipped": 0,
+      "unsuitable_details": 0
+    },
+    {
+      "year": 2021,
+      "filters": {
+        "primary_release_date.gte": "2021-01-01",
+        "primary_release_date.lte": "2021-12-31",
+        "sort_by": "vote_count.desc",
+        "include_adult": "false",
+        "include_video": "false",
+        "language": "en-US"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 2,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 3,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 4,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 5,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        }
+      ],
+      "selected": 100,
+      "duplicate_ids_skipped": 0,
+      "unsuitable_details": 0
+    },
+    {
+      "year": 2022,
+      "filters": {
+        "primary_release_date.gte": "2022-01-01",
+        "primary_release_date.lte": "2022-12-31",
+        "sort_by": "vote_count.desc",
+        "include_adult": "false",
+        "include_video": "false",
+        "language": "en-US"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 2,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 3,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 4,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 5,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        }
+      ],
+      "selected": 100,
+      "duplicate_ids_skipped": 0,
+      "unsuitable_details": 0
+    },
+    {
+      "year": 2023,
+      "filters": {
+        "primary_release_date.gte": "2023-01-01",
+        "primary_release_date.lte": "2023-12-31",
+        "sort_by": "vote_count.desc",
+        "include_adult": "false",
+        "include_video": "false",
+        "language": "en-US"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 2,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 3,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 4,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 5,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        }
+      ],
+      "selected": 100,
+      "duplicate_ids_skipped": 0,
+      "unsuitable_details": 0
+    },
+    {
+      "year": 2024,
+      "filters": {
+        "primary_release_date.gte": "2024-01-01",
+        "primary_release_date.lte": "2024-12-31",
+        "sort_by": "vote_count.desc",
+        "include_adult": "false",
+        "include_video": "false",
+        "language": "en-US"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 2,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 3,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 4,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 5,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        }
+      ],
+      "selected": 100,
+      "duplicate_ids_skipped": 0,
+      "unsuitable_details": 0
+    },
+    {
+      "year": 2025,
+      "filters": {
+        "primary_release_date.gte": "2025-01-01",
+        "primary_release_date.lte": "2025-12-31",
+        "sort_by": "vote_count.desc",
+        "include_adult": "false",
+        "include_video": "false",
+        "language": "en-US"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 2,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 3,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 4,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 5,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        }
+      ],
+      "selected": 100,
+      "duplicate_ids_skipped": 0,
+      "unsuitable_details": 0
+    },
+    {
+      "year": 2026,
+      "filters": {
+        "primary_release_date.gte": "2026-01-01",
+        "primary_release_date.lte": "2026-12-06",
+        "sort_by": "vote_count.desc",
+        "include_adult": "false",
+        "include_video": "false",
+        "language": "en-US"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 2,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 3,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 4,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        },
+        {
+          "page": 5,
+          "total_pages": 1001,
+          "total_results": 20001,
+          "page_results": 20
+        }
+      ],
+      "selected": 100,
+      "duplicate_ids_skipped": 0,
+      "unsuitable_details": 0
+    }
+  ]
+}
