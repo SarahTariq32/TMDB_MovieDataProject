@@ -128,6 +128,18 @@ The recomputed test metrics agree with the previous Person 5 values at published
 
 Test MAE was 13.49 million USD lower than the mean training CV MAE. The holdout score uses one partition and one refit. CV averages results across smaller fitting partitions. Large individual errors and differences in the sampled titles can affect the comparison.
 
+### Three-model test-set comparison
+
+All models use the same 181 films in the same order. The median baseline predicts the training median of 104.41 million USD for every film. Ridge uses Person 4's tuned finalist at **alpha 100**, all 14 groups (40 columns), median imputation, scaling and categorical encoding, Yeo–Johnson on budget, runtime and company count, and cross-fitted director and cast encodings. Its outer validation score comes from the full-feature nested tuning procedure. Random Forest uses the locked configuration C with cross-fitted credit encoding. All predictions are clipped at zero.
+
+| Model | MAE (Million USD) | MSE (Squared Million USD) | RMSE (Million USD) | R² |
+| --- | --- | --- | --- | --- |
+| Median Baseline | 199.87 | 144,475.3 | 380.10 | -0.137 |
+| Ridge Regression | 143.04 | 60,590.9 | 246.15 | 0.523 |
+| Random Forest Regression | **118.03** | **40,106.8** | **200.27** | **0.684** |
+
+**Random Forest Regression** achieved the lowest test MAE. Random Forest Regression achieved the lowest MSE, Random Forest Regression the lowest RMSE, and Random Forest Regression the highest R². Relative to the median baseline, Ridge and Random Forest reduced MAE by **28.44%** and **40.95%**, respectively. The complete MAE ranking agrees with training cross-validation. The median ignores film-level predictors. Ridge can use signals such as budget and release timing, while Random Forest can also capture nonlinear relationships and interactions. These differences can help explain the ranking, although the comparison cannot isolate which features caused it. Random Forest C was selected using training CV before scoring. The test ranking is descriptive, and these films have been evaluated previously.
+
 ## 9. Key findings and error patterns
 
 The model underpredicted **68** holdout movies and overpredicted **113**. Its mean signed error (actual minus predicted) was **2.44 million USD**. It underpredicted **15** and overpredicted **8** of the **23** movies with at least 500 million USD in actual revenue. That band's MAE was **309.81 million USD**, and its mean signed residual was **216.48 million USD**.
@@ -152,7 +164,7 @@ Training fitted MAE was **72.39 million USD**, compared with the CV and holdout 
 
 ## 11. Conclusion
 
-The team assembled, cleaned, and analyzed a real TMDB snapshot and evaluated three regressors with reproducible splits. Person 5 extended the benchmark through controlled ablation and nested evaluation of feature search and tuning, then selected **Random forest with configuration C** based on training CV MAE. The final held-out results quantify typical error and error in the high-revenue tail within the current sample. Broader deployment claims require temporally valid data and an independent evaluation cohort.
+The team assembled, cleaned, and analyzed a real TMDB snapshot and evaluated three regressors with reproducible splits. Person 5 extended the benchmark through controlled ablation and nested evaluation of feature search and tuning, then selected **Random forest with configuration C** based on training CV MAE. The final held-out results quantify typical error and error in the high-revenue tail within the current sample. Random Forest Regression had the lowest MAE in the three-model holdout comparison. Broader deployment claims require temporally valid data and an independent evaluation cohort.
 
 **Rubric coverage.** The professor's original brief was unavailable. The exact marking weights, required deliverable packaging beyond the requested notebook and report, and any mandatory analyses absent from the team notebooks could not be verified.
 
