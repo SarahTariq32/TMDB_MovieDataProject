@@ -5,21 +5,25 @@
 
 This project used the TMDB API to study pre-release box-office revenue prediction for movies released from 2016 through 2026. The modeling sample contained **903 films** with reported revenue from an original snapshot of **1,100 films**. Training cross-validation selected **Random forest, configuration C (Credit encoding only)**. On the **181** held-out films, the model achieved **118.03 million USD MAE**, **200.27 million USD RMSE**, and **0.684 R²**. The updated evaluation incorporates Person 3's training-only EDA and Person 4's grouped feature search and Ridge tuning.
 
+## Reproduce the integrated notebook
+
+Open **Person5_Evaluation_Final_Report.ipynb** from the repository root and run all cells in a fresh Python kernel. Keep the committed **tmdb_data/** directory and **collect_tmdb.py** and **preprocessing_pipeline.py** beside the notebook. Required packages are NumPy, pandas, SciPy, scikit-learn, Matplotlib, seaborn, joblib, threadpoolctl, and the Jupyter/IPython runtime. The setup cell lists the versions used. The default run reconstructs and verifies the approved dataset offline. Section 2 provides an optional live TMDB collection helper for a new output directory with internet access and the TMDB read token supplied through the environment.
+
 ## 1. Problem and objectives
 
 Predict the continuous target **revenue_usd** using movie characteristics that could be available before release, such as budget, runtime, calendar features, and credits. Compare model families, evaluate supervised feature selection and tuning, and measure the impact of Yeo–Johnson and credit target encoding. Estimate final prediction error on the team's fixed holdout and document where the predictions are least reliable. The target is box-office revenue in nominal USD.
 
 ## 2. Data collection and understanding
 
-Person 1 collected 100 eligible films per year using TMDB v3 Discover, sorted by recorded vote count. The collector checked release dates and unique IDs, excluded adult and video records, and requested Details with credits. The 2026 cutoff was **2026-12-06**. The snapshot includes **55** Discover pages and **1,100** Details responses, plus movie IDs and a collection log.
+Person 1 collected 100 eligible films per year using TMDB v3 Discover, sorted by recorded vote count. The collector checked release dates and unique IDs, excluded adult and video records, and requested Details with credits. The 2026 cutoff was **2026-12-06**. The snapshot includes **55** Discover pages and **1,100** Details responses, plus movie IDs and a collection log. The integrated notebook checks each selected ID against its recorded Discover page and rebuilds every raw CSV row from its archived Details response.
 
 The delivered data has 19 columns spanning identifiers, dates, financial values, language, genres, production countries and company counts, credits, collection membership, runtime, and post-release audience metrics. The raw credits contain **725** distinct director names and **1,732** distinct cast names. There are **945** reported positive budgets and **155** unknown budgets in the cleaned snapshot.
 
 ## 3. Cleaning, EDA, and outlier handling
 
-Person 2 audited types, duplicates, cardinality, and missingness, and converted placeholder zeros for budget, revenue, and runtime to missing values. The full cleaned snapshot retained 1,100 rows. Excluding **197** films with missing revenue (**17.9%** of the original snapshot) left **903** modeling rows. The modeling predictors contain missing budgets in 32 rows and missing cast data in 1 row. Person 2 also masked 269 input cells in a separate imputation demonstration.
+Person 2 audited types, duplicates, cardinality, and missingness, and converted placeholder zeros for budget, revenue, and runtime to missing values. The full cleaned snapshot retained 1,100 rows. Excluding **197** films with missing revenue (**17.9%** of the original snapshot) left **903** modeling rows. The modeling predictors contain missing budgets in 32 rows and missing cast data in 1 row. The integrated notebook reconstructs both cleaned tables from the raw CSV and checks their ordered rows and values against the committed copies. Person 2's controlled experiment masks **269** input cells on a separate copy. The demonstration fits median and mode imputers, encoders, and numerical scaling on the 722 training rows and verifies their in-memory serialization.
 
-Person 3 examined distributions, category frequencies, relationships, and Pearson and Spearman correlations. Among the 722 training movies, the median is **104.41 million USD**, the mean is **228.59 million USD**, and skewness is **3.23**. The upper IQR fence is **653.87 million USD**, with **66** films above it. Budget was the strongest permitted numeric correlate of revenue (Pearson **0.613**, Spearman **0.655**). Vote count had a Pearson correlation of **0.564** and was used only for EDA. Person 3's 1st–99th percentile clipping reduced training revenue skewness to **2.22** as a diagnostic. Person 3 also compared log1p, Box–Cox, and Yeo–Johnson. In the saved inner-validation comparison, mean raw target skewness was 2.680 and Yeo–Johnson reduced it to −0.032. Person 3 verified a training-fitted Yeo–Johnson target transform with an inverse round trip. The evaluated regressors use the original revenue scale in millions, retaining the blockbuster outcomes.
+Person 3 examined distributions, category frequencies, relationships, and Pearson and Spearman correlations. Among the 722 training movies, the median is **104.41 million USD**, the mean is **228.59 million USD**, and skewness is **3.23**. The upper IQR fence is **653.87 million USD**, with **66** films above it. Budget was the strongest permitted numeric correlate of revenue (Pearson **0.613**, Spearman **0.655**). Vote count had a Pearson correlation of **0.564** and was used only for EDA. Person 3's 1st–99th percentile clipping reduced training revenue skewness to **2.22** as a diagnostic. Person 3 also compared log1p, Box–Cox, and Yeo–Johnson. In the recomputed inner-validation comparison, mean raw target skewness was 2.680 and Yeo–Johnson changed it to -0.032. Person 3 verified a training-fitted Yeo–Johnson target transform with an inverse round trip. The evaluated regressors use the original revenue scale in millions, retaining the blockbuster outcomes.
 
 ## 4. Feature engineering and advanced techniques
 
@@ -165,6 +169,33 @@ Training fitted MAE was **72.39 million USD**, compared with the CV and holdout 
 ## 11. Conclusion
 
 The team assembled, cleaned, and analyzed a real TMDB snapshot and evaluated three regressors with reproducible splits. Person 5 extended the benchmark through controlled ablation and nested evaluation of feature search and tuning, then selected **Random forest with configuration C** based on training CV MAE. The final held-out results quantify typical error and error in the high-revenue tail within the current sample. Random Forest Regression had the lowest MAE in the three-model holdout comparison. Broader deployment claims require temporally valid data and an independent evaluation cohort.
+
+## Known requirement coverage
+
+The labels below follow the supplied integration request. They do not establish the numbering or contents of the unavailable professor rubric.
+
+| Requirement | Description | Responsibility and source | Integrated section | Implementation | Verification |
+| --- | --- | --- | --- | --- | --- |
+| A | Problem, aims, research questions, source and scope | Team introduction | §1 | Present | Reviewed |
+| B | Selection, pagination, archived feature extraction and dataset verification | Person 1 · collection notebook and collect_tmdb.py | §2 | Executable | CSV rows, IDs and archive verified |
+| B live | Optional fresh TMDB collection to a separate directory | Person 1 · collect_tmdb.py | §2 | Opt-in | Offline path executed. Live call requires a token |
+| C | Dimensions, dictionary, field types, numeric and category profiles, quality | Persons 1–3 · collection, data audit and EDA notebooks | §§3, 7 | Executable | Schema, statistics and category tables |
+| D | Duplicates, invalid/unknown values, date checks and target filtering | Person 2 · audit notebook and preprocessing_pipeline.py | §4 | Executable | Reconstructed tables match committed files |
+| E | Controlled missingness, imputation, encoding, scaling and serialization | Person 2 · audit notebook and preprocessing_pipeline.py | §6 | Executable | Mask, learned fills and round-trip checked |
+| F | Exact stratified split, disjoint rows, aligned IDs and targets | Persons 3–5 · modeling notebooks | §5 | Executable | Approved ordered-ID fingerprints |
+| G | Train-only distributions, relationships, genres, years and correlations | Person 3 · EDA notebook | §7 | Executable | Tables, figures and correlation reproduced |
+| H | Skewness, IQR, outlier examples, clipping and power transforms | Person 3 · EDA notebook | §8 | Executable | 66 upper outliers, plots and inverse round-trip |
+| I | Pre-release features, derived predictors, exclusions and credit encoding | Person 4 · updated modeling notebook | §9 | Executable | Feature and encoding checks |
+| J | Grouped forward/backward paths and nested selection | Persons 4–5 · modeling and evaluation | §§12–13 | Executable | Groups, paths and held-out fold scores |
+| K | Median, Ridge and forest definitions, training and handoff | Persons 4–5 · modeling and evaluation | §§10, 14–15 | Executable | Three models and handoff verified |
+| L | Six Ridge alphas, before/after and nested tuning | Persons 4–5 · modeling and evaluation | §§12–13 | Executable | Grid, fold choices and alpha 100 comparison |
+| M | Fold-level metrics, CV means, SD and comparison | Persons 4–5 · modeling and evaluation | §§10, 13–14 | Executable | Published CV reproduced |
+| N | Yeo–Johnson, nested OOF credits and A–D ablation | Persons 3–5 · EDA, modeling and evaluation | §§8–9, 11 | Executable | Fold-local fit and ablation scores |
+| O | Training-CV selection, settings and feature groups | Person 5 · evaluation | §14 | Executable | Random Forest C locked before test scoring |
+| P | Three models, one 181-film holdout, four metrics each | Person 5 · evaluation | §15 | Executable | Predictions saved and 12 metrics independently checked |
+| Q | Figures, residuals, revenue-band errors and interpretation | Persons 2–5 · audit, EDA, modeling and evaluation | §§4, 7–8, 10–11, 13, 15 | Executable | All figures generated and saved |
+| R | Consolidated report, limitations and findings | Person 5 · report | §17 | Executable | Embedded and standalone text match |
+| Original rubric | Professor brief and marking criteria | Unavailable in supplied project files | §16 | Unverified | Coverage limited to known requirements |
 
 **Rubric coverage.** The professor's original brief was unavailable. The exact marking weights, required deliverable packaging beyond the requested notebook and report, and any mandatory analyses absent from the team notebooks could not be verified.
 
