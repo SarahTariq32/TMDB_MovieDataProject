@@ -195,7 +195,10 @@ The labels below follow the supplied integration request. They do not establish 
 | P | Three models, one 181-film holdout, four metrics each | Person 5 · evaluation | §15 | Executable | Predictions saved and 12 metrics independently checked |
 | Q | Figures, residuals, revenue-band errors and interpretation | Persons 2–5 · audit, EDA, modeling and evaluation | §§4, 7–8, 10–11, 13, 15 | Executable | All figures generated and saved |
 | R | Consolidated report, limitations and findings | Person 5 · report | §17 | Executable | Embedded and standalone text match |
+| Markdown explanations | Actual Markdown after each code cell and its output | Teacher requirement relayed by teammate | §§1–17 | Present | 48 of 48 verified. Zero remaining violations |
 | Original rubric | Professor brief and marking criteria | Unavailable in supplied project files | §16 | Unverified | Coverage limited to known requirements |
+
+The teacher requirement relayed by the teammate calls for a genuine Markdown explanation immediately after every code cell and its output. All **48 of 48** code cells meet this standard. The initial audit found **18** cells without immediate Markdown and **21** followed by unrelated or inadequate Markdown. The revision addressed all **39** deficiencies and moved **13** interpretation outputs into Markdown cells, retaining the comparison table as an executed output. The final audit found **zero** missing or empty explanations and **zero** known Markdown violations.
 
 **Rubric coverage.** The professor's original brief was unavailable. The exact marking weights, required deliverable packaging beyond the requested notebook and report, and any mandatory analyses absent from the team notebooks could not be verified.
 
